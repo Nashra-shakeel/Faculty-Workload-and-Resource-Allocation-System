@@ -1,0 +1,954 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{87168C38-8339-4BDE-A55C-4B2F0A919C73}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>UIproject</RootNamespace>
+    <AssemblyName>UIproject</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\packages\BouncyCastle.Cryptography.2.3.1\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Protobuf, Version=3.26.1.0, Culture=neutral, PublicKeyToken=a7d26565bac4d604, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Protobuf.3.26.1\lib\net45\Google.Protobuf.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4, Version=1.3.8.0, Culture=neutral, PublicKeyToken=2186fa9121ef231d, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Compression.LZ4.1.3.8\lib\net462\K4os.Compression.LZ4.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4.Streams, Version=1.3.8.0, Culture=neutral, PublicKeyToken=2186fa9121ef231d, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Compression.LZ4.Streams.1.3.8\lib\net462\K4os.Compression.LZ4.Streams.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Hash.xxHash, Version=1.0.8.0, Culture=neutral, PublicKeyToken=32cd54395057cec3, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Hash.xxHash.1.0.8\lib\net462\K4os.Hash.xxHash.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=5.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.5.0.0\lib\net461\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.DataVisualization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Design, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Types, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.SqlServer.Types.14.0.314.76\lib\net40\Microsoft.SqlServer.Types.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Data, Version=9.2.0.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+      <HintPath>..\packages\MySql.Data.9.2.0\lib\net462\MySql.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Configuration.ConfigurationManager, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Configuration.ConfigurationManager.8.0.0\lib\net462\System.Configuration.ConfigurationManager.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.8.0.1\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Pipelines, Version=5.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Pipelines.5.0.2\lib\net461\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="ZstdSharp, Version=0.8.0.0, Culture=neutral, PublicKeyToken=8d151af33a4ad5cf, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZstdSharp.Port.0.8.0\lib\net462\ZstdSharp.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AddAdminDuties.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddAdminDuties.Designer.cs">
+      <DependentUpon>AddAdminDuties.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddConsumable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddConsumable.Designer.cs">
+      <DependentUpon>AddConsumable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddCourse.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddCourse.Designer.cs">
+      <DependentUpon>AddCourse.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddFaculty.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddFaculty.Designer.cs">
+      <DependentUpon>AddFaculty.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddProject.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddProject.Designer.cs">
+      <DependentUpon>AddProject.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddRoom.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddRoom.Designer.cs">
+      <DependentUpon>AddRoom.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DeleteRoomAllocation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DeleteRoomAllocation.Designer.cs">
+      <DependentUpon>DeleteRoomAllocation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DeleteScheduleManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DeleteScheduleManagement.Designer.cs">
+      <DependentUpon>DeleteScheduleManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="reportAnalytics.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="reportAnalytics.Designer.cs">
+      <DependentUpon>reportAnalytics.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ResourceReport.cs" />
+    <Compile Include="ResourceReportForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ResourceReportForm.Designer.cs">
+      <DependentUpon>ResourceReportForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RoomAllocationCRUDform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RoomAllocationCRUDform.Designer.cs">
+      <DependentUpon>RoomAllocationCRUDform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ScheduleMangementCRUDform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ScheduleMangementCRUDform.Designer.cs">
+      <DependentUpon>ScheduleMangementCRUDform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SqlServerTypes\Loader.cs" />
+    <Compile Include="UpdateRoomAllocation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateRoomAllocation.Designer.cs">
+      <DependentUpon>UpdateRoomAllocation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddSemester.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddSemester.Designer.cs">
+      <DependentUpon>AddSemester.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddUser.Designer.cs">
+      <DependentUpon>AddUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AdministrativeDuties.cs" />
+    <Compile Include="AdministrativeDutiesCRUDForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AdministrativeDutiesCRUDForm.Designer.cs">
+      <DependentUpon>AdministrativeDutiesCRUDForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Assigned.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Assigned.Designer.cs">
+      <DependentUpon>Assigned.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ConsumableCRUD.cs" />
+    <Compile Include="ConsumableCRUDform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ConsumableCRUDform.Designer.cs">
+      <DependentUpon>ConsumableCRUDform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddcourseAllocation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddcourseAllocation.Designer.cs">
+      <DependentUpon>AddcourseAllocation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="courseAllocation.cs" />
+    <Compile Include="courseAllocationCRUDform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="courseAllocationCRUDform.Designer.cs">
+      <DependentUpon>courseAllocationCRUDform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CourseCRUD.cs" />
+    <Compile Include="CourseCRUDform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CourseCRUDform.Designer.cs">
+      <DependentUpon>CourseCRUDform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DataBaseHelper.cs" />
+    <Compile Include="DeleteAdministrativeDuties.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DeleteAdministrativeDuties.Designer.cs">
+      <DependentUpon>DeleteAdministrativeDuties.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DeleteConsumable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DeleteConsumable.Designer.cs">
+      <DependentUpon>DeleteConsumable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DeleteCourse.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DeleteCourse.Designer.cs">
+      <DependentUpon>DeleteCourse.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DeleteCourseAllocation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DeleteCourseAllocation.Designer.cs">
+      <DependentUpon>DeleteCourseAllocation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DeleteFaculty.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DeleteFaculty.Designer.cs">
+      <DependentUpon>DeleteFaculty.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DeleteProject.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DeleteProject.Designer.cs">
+      <DependentUpon>DeleteProject.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DeleteResearchSupervision.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DeleteResearchSupervision.Designer.cs">
+      <DependentUpon>DeleteResearchSupervision.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DeleteResourceRequest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DeleteResourceRequest.Designer.cs">
+      <DependentUpon>DeleteResourceRequest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DeleteRoom.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DeleteRoom.Designer.cs">
+      <DependentUpon>DeleteRoom.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DeleteSemester.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DeleteSemester.Designer.cs">
+      <DependentUpon>DeleteSemester.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DeleteUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DeleteUser.Designer.cs">
+      <DependentUpon>DeleteUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FacultyClass.cs" />
+    <Compile Include="FacultyCRUD.cs" />
+    <Compile Include="FacultyCRUDform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FacultyCRUDform.Designer.cs">
+      <DependentUpon>FacultyCRUDform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FacultyReq.cs" />
+    <Compile Include="FacultyRequest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FacultyRequest.Designer.cs">
+      <DependentUpon>FacultyRequest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FacultyRequestOptions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FacultyRequestOptions.Designer.cs">
+      <DependentUpon>FacultyRequestOptions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ForgetPass.cs" />
+    <Compile Include="ForgetPassword.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ForgetPassword.Designer.cs">
+      <DependentUpon>ForgetPassword.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FulfillRequestClass.cs" />
+    <Compile Include="FullfillRequest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FullfillRequest.Designer.cs">
+      <DependentUpon>FullfillRequest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HODOptions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HODOptions.Designer.cs">
+      <DependentUpon>HODOptions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FacultyMember.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FacultyMember.Designer.cs">
+      <DependentUpon>FacultyMember.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin.Designer.cs">
+      <DependentUpon>Admin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HODworkload.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HODworkload.Designer.cs">
+      <DependentUpon>HODworkload.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InvalidCredentials.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="InvalidCredentials.Designer.cs">
+      <DependentUpon>InvalidCredentials.cs</DependentUpon>
+    </Compile>
+    <Compile Include="login.cs" />
+    <Compile Include="login2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="login2.Designer.cs">
+      <DependentUpon>login2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ProfileManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ProfileManagement.Designer.cs">
+      <DependentUpon>ProfileManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="ProjectCRUD.cs" />
+    <Compile Include="ProjectCRUDform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ProjectCRUDform.Designer.cs">
+      <DependentUpon>ProjectCRUDform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ResearchSuperv.cs" />
+    <Compile Include="AddResearchSupervision.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddResearchSupervision.Designer.cs">
+      <DependentUpon>AddResearchSupervision.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ResearchSupervisionCRUDform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ResearchSupervisionCRUDform.Designer.cs">
+      <DependentUpon>ResearchSupervisionCRUDform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddRoomAllocation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddRoomAllocation.Designer.cs">
+      <DependentUpon>AddRoomAllocation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RoomAllocation.cs" />
+    <Compile Include="RoomCRUD.cs" />
+    <Compile Include="RoomCRUDform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RoomCRUDform.Designer.cs">
+      <DependentUpon>RoomCRUDform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddScheduleManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddScheduleManagement.Designer.cs">
+      <DependentUpon>AddScheduleManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ScheduleLecture.cs" />
+    <Compile Include="SemesterCRUD.cs" />
+    <Compile Include="SemesterCRUDform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SemesterCRUDform.Designer.cs">
+      <DependentUpon>SemesterCRUDform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SubmitResourceRequest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SubmitResourceRequest.Designer.cs">
+      <DependentUpon>SubmitResourceRequest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="success.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="success.Designer.cs">
+      <DependentUpon>success.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TryAgain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TryAgain.Designer.cs">
+      <DependentUpon>TryAgain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Update user.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Update user.Designer.cs">
+      <DependentUpon>Update user.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UpdateAdministrativeDuties.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateAdministrativeDuties.Designer.cs">
+      <DependentUpon>UpdateAdministrativeDuties.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UpdateConsumable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateConsumable.Designer.cs">
+      <DependentUpon>UpdateConsumable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UpdateCourse.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateCourse.Designer.cs">
+      <DependentUpon>UpdateCourse.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UpdateCourseAllocation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateCourseAllocation.Designer.cs">
+      <DependentUpon>UpdateCourseAllocation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UpdateFaculty.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateFaculty.Designer.cs">
+      <DependentUpon>UpdateFaculty.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UpdateProject.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateProject.Designer.cs">
+      <DependentUpon>UpdateProject.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UpdateResearchSupervision.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateResearchSupervision.Designer.cs">
+      <DependentUpon>UpdateResearchSupervision.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UpdateResourceRequest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateResourceRequest.Designer.cs">
+      <DependentUpon>UpdateResourceRequest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UpdateRoom.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateRoom.Designer.cs">
+      <DependentUpon>UpdateRoom.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UpdateScheduleManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateScheduleManagement.Designer.cs">
+      <DependentUpon>UpdateScheduleManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UpdateSemester.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateSemester.Designer.cs">
+      <DependentUpon>UpdateSemester.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserCrud.cs" />
+    <Compile Include="UserCRUDform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UserCRUDform.Designer.cs">
+      <DependentUpon>UserCRUDform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewAdministrativeDuties.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewAdministrativeDuties.Designer.cs">
+      <DependentUpon>ViewAdministrativeDuties.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewAssignedCourse.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewAssignedCourse.Designer.cs">
+      <DependentUpon>ViewAssignedCourse.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewConsumable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewConsumable.Designer.cs">
+      <DependentUpon>ViewConsumable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewCourse.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewCourse.Designer.cs">
+      <DependentUpon>ViewCourse.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewCourseAllocation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewCourseAllocation.Designer.cs">
+      <DependentUpon>ViewCourseAllocation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewFaculty.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewFaculty.Designer.cs">
+      <DependentUpon>ViewFaculty.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewFacultySchedule.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewFacultySchedule.Designer.cs">
+      <DependentUpon>ViewFacultySchedule.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewProject.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewProject.Designer.cs">
+      <DependentUpon>ViewProject.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewResearchSupervision.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewResearchSupervision.Designer.cs">
+      <DependentUpon>ViewResearchSupervision.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewResourceRequest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewResourceRequest.Designer.cs">
+      <DependentUpon>ViewResourceRequest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewRoom.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewRoom.Designer.cs">
+      <DependentUpon>ViewRoom.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewRoomAllocation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewRoomAllocation.Designer.cs">
+      <DependentUpon>ViewRoomAllocation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewSchedule.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewSchedule.Designer.cs">
+      <DependentUpon>ViewSchedule.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewScheduleManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewScheduleManagement.Designer.cs">
+      <DependentUpon>ViewScheduleManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewSemester.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewSemester.Designer.cs">
+      <DependentUpon>ViewSemester.cs</DependentUpon>
+    </Compile>
+    <Compile Include="viewUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="viewUser.Designer.cs">
+      <DependentUpon>viewUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="workloadReport.cs" />
+    <Compile Include="workloadReportForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="workloadReportForm.Designer.cs">
+      <DependentUpon>workloadReportForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="AddAdminDuties.resx">
+      <DependentUpon>AddAdminDuties.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddConsumable.resx">
+      <DependentUpon>AddConsumable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddCourse.resx">
+      <DependentUpon>AddCourse.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddFaculty.resx">
+      <DependentUpon>AddFaculty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddProject.resx">
+      <DependentUpon>AddProject.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddRoom.resx">
+      <DependentUpon>AddRoom.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddSemester.resx">
+      <DependentUpon>AddSemester.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddUser.resx">
+      <DependentUpon>AddUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AdministrativeDutiesCRUDForm.resx">
+      <DependentUpon>AdministrativeDutiesCRUDForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assigned.resx">
+      <DependentUpon>Assigned.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ConsumableCRUDform.resx">
+      <DependentUpon>ConsumableCRUDform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddcourseAllocation.resx">
+      <DependentUpon>AddcourseAllocation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="courseAllocationCRUDform.resx">
+      <DependentUpon>courseAllocationCRUDform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CourseCRUDform.resx">
+      <DependentUpon>CourseCRUDform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DeleteAdministrativeDuties.resx">
+      <DependentUpon>DeleteAdministrativeDuties.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DeleteConsumable.resx">
+      <DependentUpon>DeleteConsumable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DeleteCourse.resx">
+      <DependentUpon>DeleteCourse.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DeleteCourseAllocation.resx">
+      <DependentUpon>DeleteCourseAllocation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DeleteFaculty.resx">
+      <DependentUpon>DeleteFaculty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DeleteProject.resx">
+      <DependentUpon>DeleteProject.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DeleteResearchSupervision.resx">
+      <DependentUpon>DeleteResearchSupervision.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DeleteResourceRequest.resx">
+      <DependentUpon>DeleteResourceRequest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DeleteRoom.resx">
+      <DependentUpon>DeleteRoom.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DeleteRoomAllocation.resx">
+      <DependentUpon>DeleteRoomAllocation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DeleteScheduleManagement.resx">
+      <DependentUpon>DeleteScheduleManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DeleteSemester.resx">
+      <DependentUpon>DeleteSemester.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DeleteUser.resx">
+      <DependentUpon>DeleteUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FacultyCRUDform.resx">
+      <DependentUpon>FacultyCRUDform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FacultyRequest.resx">
+      <DependentUpon>FacultyRequest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FacultyRequestOptions.resx">
+      <DependentUpon>FacultyRequestOptions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ForgetPassword.resx">
+      <DependentUpon>ForgetPassword.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FullfillRequest.resx">
+      <DependentUpon>FullfillRequest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HODOptions.resx">
+      <DependentUpon>HODOptions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FacultyMember.resx">
+      <DependentUpon>FacultyMember.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin.resx">
+      <DependentUpon>Admin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HODworkload.resx">
+      <DependentUpon>HODworkload.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InvalidCredentials.resx">
+      <DependentUpon>InvalidCredentials.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="login2.resx">
+      <DependentUpon>login2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ProfileManagement.resx">
+      <DependentUpon>ProfileManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ProjectCRUDform.resx">
+      <DependentUpon>ProjectCRUDform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="AddResearchSupervision.resx">
+      <DependentUpon>AddResearchSupervision.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report1.rdlc" />
+    <EmbeddedResource Include="Report2.rdlc" />
+    <EmbeddedResource Include="reportAnalytics.resx">
+      <DependentUpon>reportAnalytics.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ResearchSupervisionCRUDform.resx">
+      <DependentUpon>ResearchSupervisionCRUDform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddRoomAllocation.resx">
+      <DependentUpon>AddRoomAllocation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ResourceReportForm.resx">
+      <DependentUpon>ResourceReportForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RoomAllocationCRUDform.resx">
+      <DependentUpon>RoomAllocationCRUDform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RoomCRUDform.resx">
+      <DependentUpon>RoomCRUDform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddScheduleManagement.resx">
+      <DependentUpon>AddScheduleManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ScheduleMangementCRUDform.resx">
+      <DependentUpon>ScheduleMangementCRUDform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SemesterCRUDform.resx">
+      <DependentUpon>SemesterCRUDform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SubmitResourceRequest.resx">
+      <DependentUpon>SubmitResourceRequest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="success.resx">
+      <DependentUpon>success.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TryAgain.resx">
+      <DependentUpon>TryAgain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Update user.resx">
+      <DependentUpon>Update user.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UpdateAdministrativeDuties.resx">
+      <DependentUpon>UpdateAdministrativeDuties.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UpdateConsumable.resx">
+      <DependentUpon>UpdateConsumable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UpdateCourse.resx">
+      <DependentUpon>UpdateCourse.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UpdateCourseAllocation.resx">
+      <DependentUpon>UpdateCourseAllocation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UpdateFaculty.resx">
+      <DependentUpon>UpdateFaculty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UpdateProject.resx">
+      <DependentUpon>UpdateProject.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UpdateResearchSupervision.resx">
+      <DependentUpon>UpdateResearchSupervision.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UpdateResourceRequest.resx">
+      <DependentUpon>UpdateResourceRequest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UpdateRoom.resx">
+      <DependentUpon>UpdateRoom.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UpdateRoomAllocation.resx">
+      <DependentUpon>UpdateRoomAllocation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UpdateScheduleManagement.resx">
+      <DependentUpon>UpdateScheduleManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UpdateSemester.resx">
+      <DependentUpon>UpdateSemester.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserCRUDform.resx">
+      <DependentUpon>UserCRUDform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewAdministrativeDuties.resx">
+      <DependentUpon>ViewAdministrativeDuties.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewAssignedCourse.resx">
+      <DependentUpon>ViewAssignedCourse.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewConsumable.resx">
+      <DependentUpon>ViewConsumable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewCourse.resx">
+      <DependentUpon>ViewCourse.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewCourseAllocation.resx">
+      <DependentUpon>ViewCourseAllocation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewFaculty.resx">
+      <DependentUpon>ViewFaculty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewFacultySchedule.resx">
+      <DependentUpon>ViewFacultySchedule.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewProject.resx">
+      <DependentUpon>ViewProject.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewResearchSupervision.resx">
+      <DependentUpon>ViewResearchSupervision.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewResourceRequest.resx">
+      <DependentUpon>ViewResourceRequest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewRoom.resx">
+      <DependentUpon>ViewRoom.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewRoomAllocation.resx">
+      <DependentUpon>ViewRoomAllocation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewSchedule.resx">
+      <DependentUpon>ViewSchedule.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewScheduleManagement.resx">
+      <DependentUpon>ViewScheduleManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewSemester.resx">
+      <DependentUpon>ViewSemester.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="viewUser.resx">
+      <DependentUpon>viewUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="workloadReportForm.resx">
+      <DependentUpon>workloadReportForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\DataSources\ResourceReport.datasource" />
+    <None Include="Properties\DataSources\workloadReport.datasource" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Resource-Allocation-Definition-Methods-and-Examples.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="SqlServerTypes\readme.htm" />
+    <Content Include="SqlServerTypes\x64\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x64\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
